@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlowDent - Dental Care</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">GlowDent</div>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#appointment">Book Now</a>
+        <a href="#testimonials">Testimonials</a>
+        <button class="theme-toggle" onclick="toggleTheme()" id="themeToggle">🌙</button>
+        <a href="#contact" class="btn-primary">Contact →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <h1>Caring for Your <span class="italic">Smile</span>, One Visit at a Time.</h1>
+        <p>Your smile is more than just an appearance; it's a reflection of your confidence, health, and happiness.</p>
+        <a href="#appointment" class="btn-primary">Get Appointment →</a>
+        <div class="partners">
+          <span>basecamp</span>
+          <span>DocuSign</span>
+          <span>hopin</span>
+          <span>atlassian</span>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600&h=700&fit=crop" alt="Dental care">
+        <div class="badge">
+          <div style="color: #fbbf24;">★★★</div>
+          <div style="font-weight: 600;">GlowDent</div>
+          <div style="font-size: 0.8rem; color: var(--text-secondary);">Cosmetic Dentistry</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="about-content">
+      <div>
+        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&h=500&fit=crop" alt="Dental team">
+      </div>
+      <div>
+        <h2>We create lasting relationships — built on <span class="italic">trust and care</span>. Our team is committed
+          to making <span class="italic">every visit comfortable</span>, and fit for you.</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Trusted by Thousands for a Healthier Smile!</p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="stat-number">98%</div>
+            <div class="stat-label">Satisfaction</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5,000+</div>
+            <div class="stat-label">Smiles Transformed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4.9★</div>
+            <div class="stat-label">Star Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appointment Section -->
+  <section class="appointment" id="appointment">
+    <div class="appointment-container">
+      <h2>Book Your Appointment</h2>
+      <p>Take the first step towards a healthier, brighter smile. Fill out the form below and we'll get back to you
+        within 24 hours.</p>
+
+      <div class="success-message" id="successMessage">
+        ✓ Thank you! Your appointment request has been received. We'll contact you shortly to confirm your booking.
+      </div>
+
+      <form class="appointment-form" id="appointmentForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required placeholder="John Doe">
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="john@example.com">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 000-0000">
+          </div>
+          <div class="form-group">
+            <label for="service">Service Type *</label>
+            <select id="service" name="service" required>
+              <option value="">Select a service</option>
+              <option value="general">General Checkup</option>
+              <option value="cleaning">Teeth Cleaning</option>
+              <option value="whitening">Teeth Whitening</option>
+              <option value="orthodontics">Orthodontics</option>
+              <option value="cosmetic">Cosmetic Dentistry</option>
+              <option value="restoration">Dental Restoration</option>
+              <option value="pediatric">Pediatric Dentistry</option>
+              <option value="emergency">Emergency Care</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Preferred Date *</label>
+            <input type="date" id="date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="time">Preferred Time *</label>
+            <select id="time" name="time" required>
+              <option value="">Select a time</option>
+              <option value="08:00">08:00 AM</option>
+              <option value="09:00">09:00 AM</option>
+              <option value="10:00">10:00 AM</option>
+              <option value="11:00">11:00 AM</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="13:00">01:00 PM</option>
+              <option value="14:00">02:00 PM</option>
+              <option value="15:00">03:00 PM</option>
+              <option value="16:00">04:00 PM</option>
+              <option value="17:00">05:00 PM</option>
+              <option value="18:00">06:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Additional Notes (Optional)</label>
+          <textarea id="notes" name="notes" placeholder="Any specific concerns or questions?"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+          Book Appointment →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="services-content">
+      <div>
+        <h3 style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem;">Our Services</h3>
+        <div class="service-item">
+          <span class="service-number">01</span>
+          <h4 style="display: inline;">Orthodontics</h4>
+        </div>
+        <div class="service-item">
+          <span class="service-number">02</span>
+          <h4 style="display: inline;">Cosmetic Dentistry</h4>
+          <p style="margin-left: 3.5rem; color: var(--text-secondary); font-size: 0.9rem;">Teeth Whitening, Veneers,
+            Smile Makeovers</p>
+        </div>
+        <div class="service-item">
+          <span class="service-number">03</span>
+          <h4 style="display: inline;">Dental Restoration</h4>
+        </div>
+        <div class="service-item">
+          <span class="service-number">04</span>
+          <h4 style="display: inline;">Pediatric Dentistry</h4>
+        </div>
+      </div>
+      <div style="position: relative;">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=700&fit=crop"
+          alt="Dental procedure"
+          style="width: 100%; border-radius: 1.5rem; box-shadow: 0 10px 15px -3px var(--shadow);">
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <h3 style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem;">Testimonials</h3>
+      <div class="testimonial-content">
+        <div class="testimonial-image">
+          <img id="testimonialImage"
+            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" alt="Customer">
+        </div>
+        <div>
+          <p class="testimonial-text" id="testimonialText">— The best dental experience I've ever had! The team was so
+            professional, caring and made me feel comfortable. Thanks GlowDent, I finally love my smile!</p>
+          <p class="testimonial-author"><span id="testimonialAuthor">Brenda</span> - Customer</p>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Customer Satisfaction</p>
+          <div class="rating">
+            <span class="rating-number" id="testimonialRating">4.5</span>
+            <span style="color: var(--text-secondary);">/5</span>
+            <span class="stars">★★★★★</span>
+          </div>
+          <div class="testimonial-nav">
+            <button class="nav-btn" onclick="prevTestimonial()">← Previous</button>
+            <span style="color: var(--text-secondary);"><span id="currentSlide">01</span> - 03</span>
+            <button class="nav-btn" onclick="nextTestimonial()">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2>Illuminate Your <span class="italic">Smile</span> with <span class="italic">Confidence & Care</span></h2>
+      <div class="contact-info">
+        <div class="contact-item">
+          <h4>LOCATION</h4>
+          <p>4517 Washington Ave<br>Manchester, 39495</p>
+        </div>
+        <div class="contact-item">
+          <h4>CALL US</h4>
+          <p>+ (201) 555-0124</p>
+        </div>
+        <div class="contact-item">
+          <h4>WORKING HOURS</h4>
+          <p>08:00am - 07:00pm</p>
+        </div>
+      </div>
+      <form class="email-form" onsubmit="return false;">
+        <input type="email" placeholder="Send email to us" required>
+        <button type="submit" class="btn-primary">→</button>
+      </form>
+      <div style="margin-top: 2rem;">
+        <h4>EMAIL</h4>
+        <p style="color: var(--text-secondary);">hello@glowdent.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h5>LEGAL</h5>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Testimonial</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h5>ABOUT US</h5>
+        <ul>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Culture</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h5>RESOURCES</h5>
+        <ul>
+          <li><a href="#">Free Content</a></li>
+          <li><a href="#">Glossary</a></li>
+          <li><a href="#">Tutorials</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h5>SOCIAL</h5>
+        <div class="social-links">
+          <a href="#" class="social-btn">f</a>
+          <a href="#" class="social-btn">in</a>
+          <a href="#" class="social-btn">tw</a>
+          <a href="#" class="social-btn">yt</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026, GlowDent</p>
+      <div class="footer-links">
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="super.js"> </script>
+</body>
+
+</html>
